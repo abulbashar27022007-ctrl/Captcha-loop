@@ -115,12 +115,11 @@ canvas{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;bac
 
   <section id="lbs" class="screen">
     <div class="lbh"><h1>🏆 Leaderboard</h1></div>
-    <p class="lbnote">Unlimited mode · most captchas solved in one session</p>
+    <p class="lbnote">Unlimited mode</p>
     <div class="nick"><input class="cust" id="nick" maxlength="14" placeholder="Your nickname"></div>
     <div id="lbList"></div>
     <p class="hint" id="lbmsg"></p>
-    <p class="hint">Your nickname and score are visible to everyone who opens this page.</p>
-    <button class="btn" id="lbback">Back</button>
+        <button class="btn" id="lbback">Back</button>
   </section>
 
   <section id="done" class="screen">
@@ -286,7 +285,7 @@ function finish(){
 function goHome(){flushScore();playing=false;clearInterval(timer);paint();show('home')}
 
 function startFree(){
-  run='free';correct=0;wrong=0;streak=0;busy=true;playing=false;clearInterval(timer);
+  run='free';correct=myBest;wrong=0;streak=0;busy=true;playing=false;clearInterval(timer);
   document.querySelector('.track').style.display='none';$('quit').textContent='Challenge modes';$('lb2').style.display='';
   $('box').className='box';$('cap').className='cap';$('cap').innerHTML='';
   hud();show('play');
@@ -309,7 +308,15 @@ try{lbName=localStorage.getItem('cl-name')||''}catch(e){}
     });
     lbDb=firebase.firestore();
     firebase.auth().signInAnonymously()
-      .then(function(c){lbUid=c.user.uid})
+      .then(function(c){
+        lbUid=c.user.uid;
+        return lbDb.doc('leaderboard/'+lbUid).get().then(function(d){
+          var v=d.exists&&d.data(),sc=v&&typeof v.score==='number'?v.score:0;
+          if(sc>myBest){myBest=sc;try{localStorage.setItem('cl-lb-best',String(myBest))}catch(e){}
+            if(run==='free'&&correct<myBest){correct=myBest;hud()}}
+          else if(myBest>sc){pendingScore=true;queueSave()}
+        });
+      })
       .catch(function(e){console.error('Auth error',e)});
   }catch(e){console.error('Firebase init error',e)}
 })();
