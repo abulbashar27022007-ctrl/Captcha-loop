@@ -130,6 +130,9 @@ canvas{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;bac
     <button class="btn ghost" id="home2">Change mode</button>
   </section>
 </main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 var $=function(i){return document.getElementById(i)};
 function rnd(n){return Math.floor(Math.random()*n)}
@@ -295,11 +298,20 @@ var lbDb=null,lbUid=null,lbUnsub=null,lbFrom='home',myBest=0,saveT=0,pendingScor
 try{myBest=parseInt(localStorage.getItem('cl-lb-best')||'0')||0}catch(e){}
 try{lbName=localStorage.getItem('cl-name')||''}catch(e){}
 (function(){
-  if(!window.claude||!window.claude.use)return;
-  Promise.all([window.claude.use('db'),window.claude.use('user')]).then(function(r){
-    lbDb=r[0];
-    if(r[1]&&r[1].id)return r[1].id().then(function(id){lbUid=id});
-  }).catch(function(){});
+  try{
+    firebase.initializeApp({
+      apiKey:"AIzaSyA4VqNe7aa2U-IUCy_jBOIXUvSiKHDJzl8",
+      authDomain:"captcha-51040.firebaseapp.com",
+      projectId:"captcha-51040",
+      storageBucket:"captcha-51040.firebasestorage.app",
+      messagingSenderId:"93811832807",
+      appId:"1:93811832807:web:8b43a27edd75029ba32f42"
+    });
+    lbDb=firebase.firestore();
+    firebase.auth().signInAnonymously()
+      .then(function(c){lbUid=c.user.uid})
+      .catch(function(e){console.error('Auth error',e)});
+  }catch(e){console.error('Firebase init error',e)}
 })();
 function cleanName(v){return String(v||'').replace(/[<>]/g,'').trim().slice(0,14)||'Player'}
 function queueSave(){clearTimeout(saveT);saveT=setTimeout(flushScore,1500)}
