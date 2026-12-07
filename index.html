@@ -78,11 +78,15 @@ body{padding-bottom:110px}
 #nav{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:calc(100% - 32px);max-width:388px;z-index:20;transition:opacity .3s,transform .3s}
 #nav.hide{opacity:0;pointer-events:none;transform:translate(-50%,20px)}
 .pill{display:flex;justify-content:space-around;gap:4px;padding:8px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 10px 30px rgba(0,0,0,.5)}
-.pill button{display:flex;align-items:center;gap:7px;border:0;background:none;color:var(--mute);font:inherit;font-weight:700;font-size:14px;padding:12px 16px;border-radius:999px;cursor:pointer;transition:background .3s,color .3s}
+.pill button{display:flex;align-items:center;gap:7px;border:0;background:none;color:var(--mute);font:inherit;font-weight:700;font-size:14px;padding:12px 14px;border-radius:999px;cursor:pointer;transition:background .3s,color .3s}
 .pill button span{display:none}.pill button.on{background:rgba(255,255,255,.13);color:var(--ink)}.pill button.on span{display:inline}.pill button.on svg{color:var(--acc)}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:999px;background:var(--tile);border:1px solid var(--line);margin-bottom:6px}
 .tabs button{font:inherit;font-weight:700;font-size:14px;border:0;background:none;color:var(--mute);padding:10px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s}
 .tabs button.on{background:var(--acc);color:#fff}
+#pav{width:120px;height:120px;font-size:48px;border:3px solid var(--acc);margin:10px auto 6px;cursor:pointer;position:relative;font-family:inherit}
+.ag{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:16px}
+.ao{font-size:24px;padding:8px 0;border:2px solid var(--line);border-radius:12px;background:var(--tile);cursor:pointer;transition:transform .15s,border-color .2s}
+.ao:active{transform:scale(.9)}.ao.on{border-color:var(--acc);background:rgba(242,97,12,.25)}
 .pod{display:flex;justify-content:center;align-items:flex-end;gap:12px;margin:14px 0 22px}
 .pp{display:flex;flex-direction:column;align-items:center;width:30%;min-width:0;text-align:center}
 .pp .av{width:64px;height:64px;font-size:26px;border:3px solid var(--acc)}.pp.p1 .av{width:86px;height:86px;font-size:34px}
@@ -137,10 +141,19 @@ body{padding-bottom:110px}
     <div class="lbh"><h1>🏆 Leaderboard</h1></div>
     <p class="lbnote">Unlimited mode</p>
     <div class="tabs" id="lbtabs"><button class="on" data-t="day">Daily</button><button data-t="month">Monthly</button><button data-t="all">All time</button></div>
-    <div class="nick"><input class="cust" id="nick" maxlength="14" placeholder="Your nickname"></div>
     <div id="lbList"></div>
     <p class="hint" id="lbmsg"></p>
         <button class="btn" id="lbback">Back</button>
+  </section>
+
+  <section id="prof" class="screen">
+    <h1>Profile</h1>
+    <p class="sub">Your name and photo show on the leaderboard.</p>
+    <button id="pav" class="av" aria-label="Change photo"></button>
+    <div class="nick" style="margin-top:14px"><input class="cust" id="nick" maxlength="14" placeholder="Your name"></div>
+    <p class="lbl">Choose your avatar</p>
+    <div class="ag" id="ag"></div>
+    <div class="stats" id="pst"></div>
   </section>
 
   <section id="done" class="screen">
@@ -150,7 +163,7 @@ body{padding-bottom:110px}
     <button class="btn ghost" id="home2">Change mode</button>
   </section>
 </main>
-<nav id="nav" class="hide"><div class="pill"><button data-k="f"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10H3z"/></svg><span>Home</span></button><button data-k="c"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>Challenge</span></button><button data-k="l"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V12M12 21V4M19 21v-6"/></svg><span>Leaderboard</span></button></div></nav>
+<nav id="nav" class="hide"><div class="pill"><button data-k="f"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10H3z"/></svg><span>Home</span></button><button data-k="c"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>Challenge</span></button><button data-k="l"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V12M12 21V4M19 21v-6"/></svg><span>Leaderboard</span></button><button data-k="p"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Profile</span></button></div></nav>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -348,8 +361,8 @@ function flushScore(){
   clearTimeout(saveT);
   if(!pendingScore||!lbDb||!lbUid||myBest<1)return;
   pendingScore=false;
-  ['day','month'].forEach(function(t){var q=per[t];if(q&&q.k===pk(t)&&q.n>0)lbDb.doc(colFor(t)+'/'+lbUid).set({name:cleanName(lbName),score:q.n,t:Date.now()}).catch(function(){})});
-  lbDb.doc('leaderboard/'+lbUid).set({name:cleanName(lbName),score:myBest,t:Date.now()}).catch(function(){pendingScore=true;$('lbmsg').textContent='Could not save your score right now.'});
+  ['day','month'].forEach(function(t){var q=per[t];if(q&&q.k===pk(t)&&q.n>0)lbDb.doc(colFor(t)+'/'+lbUid).set({name:cleanName(lbName),score:q.n,t:Date.now(),av:myAv}).catch(function(){})});
+  lbDb.doc('leaderboard/'+lbUid).set({name:cleanName(lbName),score:myBest,t:Date.now(),av:myAv}).catch(function(){pendingScore=true;$('lbmsg').textContent='Could not save your score right now.'});
 }
 function mk(t,c,x){var e=document.createElement(t);e.className=c;if(x!=null)e.textContent=x;return e}
 function renderLb(docs){
@@ -359,7 +372,7 @@ function renderLb(docs){
   [1,0,2].forEach(function(i){
     var d=docs[i];if(!d)return;
     var v=d.data()||{},n=cleanName(v.name),w=mk('div','pp p'+(i+1)+(d.id===lbUid?' me':''));
-    w.appendChild(mk('i','crown',i===0?'👑':''));w.appendChild(mk('div','av',n.charAt(0).toUpperCase()));
+    w.appendChild(mk('i','crown',i===0?'👑':''));w.appendChild(avEl(n,v.av));
     w.appendChild(mk('div','bd',i+1));w.appendChild(mk('div','n',n));w.appendChild(mk('div','pt',(v.score||0)+' pts'));
     pod.appendChild(w);
   });
@@ -368,7 +381,7 @@ function renderLb(docs){
     var v=d.data()||{},n=cleanName(v.name);
     if(i>=3){
       var row=mk('div','lbrow'+(d.id===lbUid?' me':''));
-      row.appendChild(mk('span','rk',i+1));row.appendChild(mk('div','av',n.charAt(0).toUpperCase()));
+      row.appendChild(mk('span','rk',i+1));row.appendChild(avEl(n,v.av));
       row.appendChild(mk('span','nm',n+(d.id===lbUid?' (you)':'')));row.appendChild(mk('span','sc',v.score||0));box.appendChild(row);
     }
     if(lbTab==='all'&&d.id===lbUid&&typeof v.score==='number'&&v.score>myBest){myBest=v.score;try{localStorage.setItem('cl-lb-best',String(myBest))}catch(e){}}
@@ -385,7 +398,7 @@ function subLb(){
 function openLb(){
   flushScore();
   lbFrom=curScreen;if(lbFrom==='play')busy=true;
-  $('nick').value=lbName;$('lbmsg').textContent='';
+  $('lbmsg').textContent='';
   subLb();show('lbs');
 }
 function closeLb(){
@@ -405,6 +418,31 @@ $('free').onclick=startFree;
 $('again').onclick=start;
 $('home2').onclick=goHome;
 $('quit').onclick=goHome;
+var AV=['🐶','🐱','🦊','🐼','🐨','🦁','🐯','🐸','🐵','🐧','🦉','🦄','🐙','🦋','🐢','🐬','🦈','🐳','🦖','🐲','👽','🤖','👻','🎃','🚀','⚡','🔥','🌟','🎮','🎧','⚽','🏆','👑','💎','🍕','🍩'];
+var myAv=-1;
+try{myAv=parseInt(localStorage.getItem('cl-av'))}catch(e){}
+if(!(myAv>=0&&myAv<AV.length)){myAv=rnd(AV.length);try{localStorage.setItem('cl-av',String(myAv))}catch(e){}}
+function setAv(e,n,a){
+  if(typeof a==='number'&&a>=0&&a<AV.length){e.textContent=AV[a];e.style.background='linear-gradient(135deg,hsl('+(a*37%360)+',70%,55%),hsl('+((a*37+40)%360)+',70%,30%))'}
+  else{e.textContent=n.charAt(0).toUpperCase();e.style.background=''}
+}
+function avEl(n,a){var e=mk('div','av');setAv(e,n,a);return e}
+function renderProf(){
+  setAv($('pav'),lbName||'Player',myAv);
+  Array.prototype.forEach.call($('ag').children,function(b,i){b.classList.toggle('on',i===myAv)});
+  $('pst').innerHTML='<div class="st"><small>Total solved</small><b>'+myBest+'</b></div><div class="st"><small>Best streak</small><b>'+bestStreak+'</b></div>';
+}
+AV.forEach(function(em,i){
+  var b=document.createElement('button');b.className='ao';b.textContent=em;
+  b.onclick=function(){myAv=i;try{localStorage.setItem('cl-av',String(i))}catch(e){}renderProf();pendingScore=true;queueSave()};
+  $('ag').appendChild(b);
+});
+function openProf(){
+  if(lbUnsub){lbUnsub();lbUnsub=null}
+  if(curScreen==='play')busy=true;
+  $('nick').value=lbName;renderProf();show('prof');
+}
+$('nick').addEventListener('input',renderProf);
 var lbTab='day',per={};
 try{per=JSON.parse(localStorage.getItem('cl-per')||'{}')||{}}catch(e){}
 function pk(t){var d=new Date(),m=('0'+(d.getMonth()+1)).slice(-2);return t==='day'?d.getFullYear()+'-'+m+'-'+('0'+d.getDate()).slice(-2):d.getFullYear()+'-'+m}
@@ -414,7 +452,7 @@ Array.prototype.forEach.call($('lbtabs').children,function(b){
   b.onclick=function(){lbTab=b.dataset.t;Array.prototype.forEach.call($('lbtabs').children,function(x){x.classList.toggle('on',x===b)});subLb()};
 });
 function updNav(){
-  var k=curScreen==='home'?'c':curScreen==='lbs'?'l':(curScreen==='play'&&run==='free')?'f':'';
+  var k=curScreen==='home'?'c':curScreen==='lbs'?'l':curScreen==='prof'?'p':(curScreen==='play'&&run==='free')?'f':'';
   $('nav').classList.toggle('hide',!k);
   Array.prototype.forEach.call($('nav').querySelectorAll('button'),function(b){b.classList.toggle('on',b.dataset.k===k)});
 }
@@ -422,6 +460,7 @@ Array.prototype.forEach.call($('nav').querySelectorAll('button'),function(b){
   b.onclick=function(){
     var k=b.dataset.k;
     if(k==='l'){if(curScreen!=='lbs')openLb();return}
+    if(k==='p'){if(curScreen!=='prof')openProf();return}
     if(k==='f'&&curScreen==='play'&&run==='free')return;
     if(k==='c'&&curScreen==='home')return;
     if(lbUnsub){lbUnsub();lbUnsub=null}
