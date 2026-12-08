@@ -83,8 +83,7 @@ body{padding-bottom:110px}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:999px;background:var(--tile);border:1px solid var(--line);margin-bottom:6px}
 .tabs button{font:inherit;font-weight:700;font-size:14px;border:0;background:none;color:var(--mute);padding:10px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s}
 .tabs button.on{background:var(--acc);color:#fff}
-#pav{width:120px;height:120px;font-size:48px;border:3px solid var(--acc);margin:10px auto 6px;cursor:pointer;position:relative;font-family:inherit}
-.ag{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:16px}
+.ag{display:none;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:14px}.ag.open{display:grid;animation:fi .3s ease}
 .ao{font-size:24px;padding:8px 0;border:2px solid var(--line);border-radius:12px;background:var(--tile);cursor:pointer;transition:transform .15s,border-color .2s}
 .ao:active{transform:scale(.9)}.ao.on{border-color:var(--acc);background:rgba(242,97,12,.25)}
 .pod{display:flex;justify-content:center;align-items:flex-end;gap:12px;margin:14px 0 22px}
@@ -98,6 +97,54 @@ body{padding-bottom:110px}
 .av{border-radius:50%;background:linear-gradient(135deg,#f2610c,#7a2a05);color:#fff;font-weight:700;display:grid;place-items:center}
 .lbrow{grid-template-columns:26px 36px 1fr auto;background:linear-gradient(90deg,rgba(242,97,12,.3),rgba(242,97,12,.08));border-color:rgba(242,97,12,.35)}
 .lbrow .av{width:36px;height:36px;font-size:16px}.lbrow.me{border-color:var(--acc);background:linear-gradient(90deg,rgba(242,97,12,.6),rgba(242,97,12,.2))}
+
+/* custom inputs + limits */
+.cust2{display:flex;gap:10px}
+.cf{position:relative;flex:1}
+.cf .cust{padding-right:48px}
+.cf span{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:15px;pointer-events:none}
+.cust::-webkit-outer-spin-button,.cust::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.cust{-moz-appearance:textfield}
+.cust.bad{border-color:var(--bad)}
+.cmsg{min-height:20px;margin:8px 2px 0;font-size:14px;color:var(--mute)}
+.cmsg.bad{color:var(--bad);font-weight:700}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+/* profile */
+.pf-card{position:relative;overflow:hidden;background:linear-gradient(180deg,#1f1f24,var(--card));border:1px solid var(--line);border-radius:18px;padding:0 18px 20px;text-align:center;margin-top:6px}
+.pf-banner{height:96px;margin:0 -18px;position:relative;background:radial-gradient(120% 150% at 88% -30%,rgba(242,97,12,.8),transparent 62%),linear-gradient(135deg,#2c1307,#17171a)}
+.pf-banner::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 1px,transparent 1px 9px)}
+.pf-ringwrap{position:relative;width:120px;height:120px;margin:-60px auto 10px}
+.pf-ringwrap::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--card);box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.pf-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.pf-ring circle{fill:none;stroke-width:5}
+.pf-ring .rt{stroke:var(--line)}
+.pf-ring .rp{stroke:var(--acc);stroke-linecap:round;stroke-dasharray:339.29;stroke-dashoffset:339.29;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)}
+#prof.vis .rp{stroke-dashoffset:calc(339.29 * (1 - var(--p,0)))}
+#pav{position:absolute;left:12px;top:12px;width:96px;height:96px;font-size:44px;border:0;padding:0;cursor:pointer;font-family:inherit}
+.pf-lv{position:absolute;right:-2px;bottom:4px;height:30px;padding:0 9px;border-radius:15px;background:var(--acc);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center;border:3px solid var(--card);box-sizing:content-box;height:24px}
+.pf-name{width:100%;font:inherit;font-size:26px;font-weight:700;text-align:center;background:none;border:0;border-bottom:1px dashed var(--line);border-radius:0;color:var(--ink);padding:4px 0 6px;outline:none;transition:border-color .2s}
+.pf-name::placeholder{color:var(--mute);font-weight:400}
+.pf-name:focus{border-bottom-color:var(--acc);border-bottom-style:solid}
+.pf-tier{margin-top:12px;font-weight:700;font-size:17px;color:var(--acc)}
+.pf-next{color:var(--mute);font-size:14px;margin-top:2px}
+.pf-ver{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:7px 14px 7px 8px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04);font-size:14px;font-weight:700}
+.pf-chk{width:20px;height:20px;border-radius:4px;background:var(--acc);display:grid;place-items:center}
+.pf-stats{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:12px}
+.pf-s{grid-column:span 2;background:var(--card);padding:14px 14px 12px;text-align:left}
+.pf-s.wide{grid-column:span 6;padding:16px 18px;background:linear-gradient(100deg,rgba(242,97,12,.28),var(--card) 70%)}
+.pf-s b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.pf-s.wide b{font-size:40px}
+.pf-s small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.pf-sec{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.pf-sh{display:flex;align-items:center;justify-content:space-between}
+.pf-sh h3{margin:0;font-size:16px}
+.pf-link{font:inherit;font-size:14px;font-weight:700;color:var(--acc);background:none;border:0;padding:4px 0;cursor:pointer}
+.pf-r{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+.pf-r:first-of-type{border-top:0}
+.pf-r .tg{font-size:12px;font-weight:700;padding:3px 9px;border-radius:6px;background:rgba(242,97,12,.18);color:var(--acc);min-width:56px;text-align:center}
+.pf-r .tg.c{background:rgba(255,255,255,.08);color:var(--ink)}
+.pf-r .rn{flex:1;color:var(--mute);font-size:15px}
+.pf-r .rv{font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
+.pf-empty{color:var(--mute);font-size:14px;margin:10px 0 2px}
 @media (prefers-reduced-motion:no-preference){.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 </style>
@@ -113,12 +160,17 @@ body{padding-bottom:110px}
     <div class="panel on" id="p-time">
       <p class="lbl">Pick a time limit. Solve as many as you can.</p>
       <div class="chips" id="c-time"></div>
-      <input class="cust" id="x-time" type="number" inputmode="numeric" min="5" max="3600" placeholder="Custom time in seconds">
+      <div class="cust2" id="x-time">
+        <label class="cf"><input class="cust" id="x-min" type="number" inputmode="numeric" min="0" max="20" placeholder="Minutes" aria-label="Custom minutes"><span>min</span></label>
+        <label class="cf"><input class="cust" id="x-sec" type="number" inputmode="numeric" min="0" max="59" placeholder="Seconds" aria-label="Custom seconds"><span>sec</span></label>
+      </div>
+      <p class="cmsg" id="m-time"></p>
     </div>
     <div class="panel" id="p-count">
       <p class="lbl">Pick a number. See how long it takes you.</p>
       <div class="chips" id="c-count"></div>
-      <input class="cust" id="x-count" type="number" inputmode="numeric" min="1" max="500" placeholder="Custom number of captchas">
+      <input class="cust" id="x-count" type="number" inputmode="numeric" min="1" max="1000" placeholder="Custom number (max 1000)">
+      <p class="cmsg" id="m-count"></p>
     </div>
     <div class="best" id="best"></div>
     <button class="btn" id="start">Start</button>
@@ -147,13 +199,33 @@ body{padding-bottom:110px}
   </section>
 
   <section id="prof" class="screen">
-    <h1>Profile</h1>
-    <p class="sub">Your name and photo show on the leaderboard.</p>
-    <button id="pav" class="av" aria-label="Change photo"></button>
-    <div class="nick" style="margin-top:14px"><input class="cust" id="nick" maxlength="14" placeholder="Your name"></div>
-    <p class="lbl">Choose your avatar</p>
-    <div class="ag" id="ag"></div>
-    <div class="stats" id="pst"></div>
+    <div class="pf-card">
+      <div class="pf-banner"></div>
+      <div class="pf-ringwrap">
+        <svg class="pf-ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="rt" cx="60" cy="60" r="54"/><circle class="rp" id="pring" cx="60" cy="60" r="54"/></svg>
+        <button id="pav" class="av" aria-label="Change avatar"></button>
+        <span class="pf-lv" id="plv">Lv 1</span>
+      </div>
+      <input class="pf-name" id="nick" maxlength="14" placeholder="Add your name" aria-label="Your name" autocomplete="off">
+      <div class="pf-tier" id="ptier">Rookie</div>
+      <div class="pf-next" id="pnext"></div>
+      <div class="pf-ver"><span class="pf-chk"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Verified human</div>
+    </div>
+    <div class="pf-stats">
+      <div class="pf-s wide"><b id="ps-tot">0</b><small>Total solved</small></div>
+      <div class="pf-s"><b id="ps-str">0</b><small>Best streak</small></div>
+      <div class="pf-s"><b id="ps-day">0</b><small>Today</small></div>
+      <div class="pf-s"><b id="ps-mon">0</b><small>This month</small></div>
+    </div>
+    <div class="pf-sec">
+      <div class="pf-sh"><h3>Personal bests</h3></div>
+      <div id="prec"></div>
+    </div>
+    <div class="pf-sec">
+      <div class="pf-sh"><h3>Avatar</h3><button class="pf-link" id="avtog">Change</button></div>
+      <div class="ag" id="ag"></div>
+    </div>
+    <p class="hint">Your name and avatar show on the leaderboard.</p>
   </section>
 
   <section id="done" class="screen">
@@ -200,7 +272,7 @@ function show(id){
 /* formatting */
 function fmt(ms){var s=ms/1000;if(s<60)return s.toFixed(1)+'s';var m=Math.floor(s/60),r=s-m*60;return m+':'+(r<10?'0':'')+r.toFixed(1)}
 function clock(ms){var s=Math.ceil(ms/1000),m=Math.floor(s/60),r=s%60;return m+':'+(r<10?'0':'')+r}
-function lbl(sec){return sec%60===0&&sec>=60?(sec/60)+' min':sec+'s'}
+function lbl(sec){if(sec<60)return sec+'s';var m=Math.floor(sec/60),r=sec%60;return r?m+'m '+r+'s':m+' min'}
 
 /* home */
 var timeOpts=[30,60,120,300],countOpts=[10,20,50,100];
@@ -209,17 +281,39 @@ function chips(box,opts,fmtL,sel,cb){
   opts.forEach(function(v){var b=document.createElement('button');b.className='chip'+(v===sel?' on':'');b.textContent=fmtL(v);b.onclick=function(){cb(v)};box.appendChild(b)});
 }
 function paint(){
-  chips($('c-time'),timeOpts,lbl,selTime,function(v){selTime=v;$('x-time').value='';paint()});
-  chips($('c-count'),countOpts,String,selCount,function(v){selCount=v;$('x-count').value='';paint()});
+  chips($('c-time'),timeOpts,lbl,selTime,function(v){selTime=v;$('x-min').value='';$('x-sec').value='';setMsg('time','');paint()});
+  chips($('c-count'),countOpts,String,selCount,function(v){selCount=v;$('x-count').value='';setMsg('count','');paint()});
   var n=mode==='time'?selTime:selCount,b=null;
   try{b=localStorage.getItem('cl-best-'+mode+'-'+n)}catch(e){}
+  syncStart();
   $('best').textContent=b?('Your best: '+(mode==='time'?b+' solved':fmt(parseFloat(b)))):'No record yet for this setting.';
 }
-function custom(inp,min,max,set){
-  inp.oninput=function(){var v=parseInt(inp.value);if(v>=min&&v<=max){set(v);paint()}};
+var MAXT=1200,MINT=5,MAXC=1000,err={time:false,count:false};
+function syncStart(){$('start').disabled=!!err[mode]}
+function setMsg(m,txt,bad){
+  var e=$('m-'+m);e.textContent=txt||'';e.className='cmsg'+(bad?' bad':'');err[m]=!!bad;
+  (m==='time'?[$('x-min'),$('x-sec')]:[$('x-count')]).forEach(function(i){i.classList.toggle('bad',!!bad)});
+  syncStart();
 }
-custom($('x-time'),5,3600,function(v){selTime=v});
-custom($('x-count'),1,500,function(v){selCount=v});
+function num(i){var v=parseInt(i.value);return v>0?v:0}
+function timeCustom(){
+  var mi=$('x-min'),se=$('x-sec');
+  if(mi.value===''&&se.value===''){setMsg('time','');selTime=60;paint();return}
+  var t=num(mi)*60+num(se);
+  if(t>MAXT){setMsg('time','Max limit is 20 min (1200 s).',true);return}
+  if(t<MINT){setMsg('time','Minimum is '+MINT+' seconds.',true);return}
+  setMsg('time','Total: '+lbl(t),false);selTime=t;paint();
+}
+function countCustom(){
+  var i=$('x-count');
+  if(i.value===''){setMsg('count','');selCount=10;paint();return}
+  var v=parseInt(i.value);
+  if(!(v>=1)){setMsg('count','Enter at least 1.',true);return}
+  if(v>MAXC){setMsg('count','Max limit is '+MAXC+' captchas.',true);return}
+  setMsg('count','',false);selCount=v;paint();
+}
+$('x-min').oninput=timeCustom;$('x-sec').oninput=timeCustom;$('x-count').oninput=countCustom;
+[$('x-min'),$('x-sec'),$('x-count')].forEach(function(i){i.addEventListener('keydown',function(e){if(/^[eE+\-.,]$/.test(e.key))e.preventDefault()})});
 Array.prototype.forEach.call($('seg').children,function(b){
   b.onclick=function(){
     mode=b.dataset.m;$('seg').dataset.m=mode;
@@ -273,6 +367,7 @@ function tick(){
   }else $('left').textContent=fmt(now-startT);
 }
 function start(){
+  if(err[mode])return;
   run=mode;goal=mode==='time'?selTime:selCount;
   correct=0;wrong=0;streak=0;busy=true;playing=false;
   document.querySelector('.track').style.display='';$('quit').style.display='';$('lb2').style.display='none';
@@ -427,10 +522,44 @@ function setAv(e,n,a){
   else{e.textContent=n.charAt(0).toUpperCase();e.style.background=''}
 }
 function avEl(n,a){var e=mk('div','av');setAv(e,n,a);return e}
-function renderProf(){
+var TIERS=[[0,'Rookie'],[25,'Scout'],[100,'Decoder'],[250,'Cipher'],[500,'Specialist'],[1000,'Master'],[2500,'Legend']];
+function tierOf(n){var i=0;while(i+1<TIERS.length&&n>=TIERS[i+1][0])i++;return i}
+function countUp(el,to,delay){
+  if(delay==null||to<2||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)){el.textContent=to;return}
+  el.textContent=0;
+  setTimeout(function(){
+    var t0=performance.now();
+    (function f(t){var p=Math.min(1,(t-t0)/900);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0);
+  },delay);
+}
+function records(){
+  var t=[],c=[];
+  try{for(var i=0;i<localStorage.length;i++){
+    var k=localStorage.key(i),m=/^cl-best-(time|count)-(\d+)$/.exec(k);if(!m)continue;
+    var v=parseFloat(localStorage.getItem(k));if(!(v>0))continue;
+    (m[1]==='time'?t:c).push({n:+m[2],v:v});
+  }}catch(e){}
+  t.sort(function(a,b){return a.n-b.n});c.sort(function(a,b){return a.n-b.n});
+  return {t:t,c:c};
+}
+function renderRecs(){
+  var box=$('prec'),r=records();box.textContent='';
+  if(!r.t.length&&!r.c.length){box.appendChild(mk('p','pf-empty','No records yet. Finish a Timed or Target challenge to set one.'));return}
+  function row(tag,cls,name,val){var d=mk('div','pf-r');d.appendChild(mk('span','tg'+cls,tag));d.appendChild(mk('span','rn',name));d.appendChild(mk('span','rv',val));box.appendChild(d)}
+  r.t.forEach(function(x){row('Timed','',lbl(x.n),x.v+' solved')});
+  r.c.forEach(function(x){row('Target','  c',x.n+' captchas',fmt(x.v))});
+}
+function renderProf(anim){
   setAv($('pav'),lbName||'Player',myAv);
   Array.prototype.forEach.call($('ag').children,function(b,i){b.classList.toggle('on',i===myAv)});
-  $('pst').innerHTML='<div class="st"><small>Total solved</small><b>'+myBest+'</b></div><div class="st"><small>Best streak</small><b>'+bestStreak+'</b></div>';
+  var i=tierOf(myBest),last=i===TIERS.length-1,nx=last?null:TIERS[i+1];
+  $('plv').textContent='Lv '+(i+1);
+  $('ptier').textContent=TIERS[i][1];
+  $('pnext').textContent=last?'Top tier reached':(nx[0]-myBest)+' more solves to '+nx[1];
+  $('pring').style.setProperty('--p',last?1:(myBest-TIERS[i][0])/(nx[0]-TIERS[i][0]));
+  var d=anim?380:null,dk=per.day&&per.day.k===pk('day')?per.day.n:0,mo=per.month&&per.month.k===pk('month')?per.month.n:0;
+  countUp($('ps-tot'),myBest,d);countUp($('ps-str'),bestStreak,d);countUp($('ps-day'),dk,d);countUp($('ps-mon'),mo,d);
+  renderRecs();
 }
 AV.forEach(function(em,i){
   var b=document.createElement('button');b.className='ao';b.textContent=em;
@@ -440,9 +569,11 @@ AV.forEach(function(em,i){
 function openProf(){
   if(lbUnsub){lbUnsub();lbUnsub=null}
   if(curScreen==='play')busy=true;
-  $('nick').value=lbName;renderProf();show('prof');
+  $('nick').value=lbName;$('ag').classList.remove('open');$('avtog').textContent='Change';renderProf(true);show('prof');
 }
-$('nick').addEventListener('input',renderProf);
+$('nick').addEventListener('input',function(){renderProf()});
+function togAv(){var o=$('ag').classList.toggle('open');$('avtog').textContent=o?'Done':'Change'}
+$('avtog').onclick=togAv;$('pav').onclick=togAv;
 var lbTab='day',per={};
 try{per=JSON.parse(localStorage.getItem('cl-per')||'{}')||{}}catch(e){}
 function pk(t){var d=new Date(),m=('0'+(d.getMonth()+1)).slice(-2);return t==='day'?d.getFullYear()+'-'+m+'-'+('0'+d.getDate()).slice(-2):d.getFullYear()+'-'+m}
