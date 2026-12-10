@@ -212,46 +212,50 @@ html.pc-open,html.pc-open body{overflow:hidden;overscroll-behavior:none}
 .pc-acts button:nth-child(1){background:#1d9bf0}.pc-acts button:nth-child(2){background:#b57bff}.pc-acts button:nth-child(3){background:none;border-color:#888}
 .pc .hid{opacity:0;pointer-events:none}
 
-/* ===== Paper Fold ===== */
-:root{--fp:#38bdf8}
-.fp-stage{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);padding:2px 0 10px}
-.fp-big{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
-.fp-big b{color:var(--fp)}.fp-big span{font-weight:400;color:var(--mute);font-size:16px}
-.fp-sub{color:var(--mute);font-size:13px;margin:2px 0 8px;min-height:18px;line-height:1.35}
-.fp-stage .track{height:6px;margin:0 0 10px}
-#fp-bar{background:var(--fp);width:0}
-.fp-view{position:relative;height:clamp(210px,36vh,330px);border-radius:16px;overflow:hidden;background:#eef1f4;transition:background .5s ease;user-select:none;-webkit-user-select:none}
-.fp-stack{position:absolute;left:50%;bottom:26px;width:104px;transform:translateX(-50%);border-radius:4px 4px 2px 2px;background:repeating-linear-gradient(0deg,#fff 0 3px,#d5dae0 3px 4px);box-shadow:0 8px 22px rgba(0,0,0,.22),inset 0 0 0 1px rgba(0,0,0,.08);transition:height .35s cubic-bezier(.2,.8,.2,1);height:8px}
-.fp-stack::after{content:"";position:absolute;inset:0 0 auto;height:4px;background:#fff;border-radius:4px 4px 0 0}
-.fp-emoji{position:absolute;right:8%;top:50%;transform:translateY(-50%);font-size:clamp(56px,18vw,86px);filter:drop-shadow(0 8px 10px rgba(0,0,0,.25));pointer-events:none}
-.fp-emoji.pop{animation:fp-pop .5s ease}
-@keyframes fp-pop{0%{transform:translateY(-50%) scale(.6);opacity:.3}60%{transform:translateY(-50%) scale(1.12)}100%{transform:translateY(-50%) scale(1)}}
-.fp-moon{position:absolute;left:50%;top:22px;width:54px;height:54px;margin-left:-27px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffdf2,#d8d4c6 60%,#9c998f);box-shadow:0 0 30px rgba(255,255,255,.35);opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s}
-.fp-view.moon .fp-moon{opacity:1;transform:none}
-.fp-tag{position:absolute;left:14px;top:12px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.85);color:#222;font-size:12px;font-weight:700;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.fp-view.dark .fp-tag{background:rgba(0,0,0,.45);color:#fff}
-.fp-intro{position:absolute;left:14px;right:64px;bottom:12px;color:#222;font-size:12px;line-height:1.4;pointer-events:none;transition:opacity .3s}
-.fp-view.dark .fp-intro{color:#f4f4f4}
-.fp-intro b{display:block;font-size:15px;margin-bottom:2px}
-.fp-win{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;text-align:center;padding:14px 18px 16px;background:linear-gradient(0deg,rgba(255,255,255,.96),rgba(255,255,255,.6) 55%,rgba(255,255,255,.02));color:#111}
-.fp-win.show{display:flex;animation:fi .4s ease}
-.fp-win b{font-size:22px}.fp-win p{margin:0;font-size:14px;color:#444;line-height:1.45;max-width:300px}
-.fp-win .btn{width:auto;padding:10px 22px;font-size:16px;background:var(--fp);border-color:var(--fp)}
-.fp-ctl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 14px}
-.fp-ctl button{font:inherit;font-weight:700;font-size:17px;padding:14px;border-radius:10px;border:2px solid var(--line);cursor:pointer;transition:transform .15s,opacity .2s}
-.fp-ctl button:active{transform:scale(.97)}
-.fp-ctl button:disabled{opacity:.35;cursor:not-allowed;transform:none}
-#fp-unfold{background:var(--bad);border-color:var(--bad);color:#fff}
-#fp-fold{background:var(--cash);border-color:var(--cash);color:#06260f}
-.fp-sec{margin:4px 0 14px}
-.fp-sec h3{margin:0 2px 10px;font-size:17px}
-.fp-fact{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:6px}
-.fp-fact .e{font-size:22px;width:30px;text-align:center}
-.fp-fact .t{font-size:13px;line-height:1.35;color:var(--mute)}
-.fp-fact .t b{color:var(--ink);display:block;font-size:14px}
-.fp-emptyfact{color:var(--mute);font-size:14px;margin:0 2px}
-.fp-note{font-size:13px;color:var(--mute);line-height:1.5;margin:8px 2px 4px}
-.fp-note b{color:var(--fp)}
+/* paper fold */
+.pa-h{text-align:center;margin:4px 0 12px}
+.pa-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px 20px;text-align:center}
+.pa-n{font-size:30px;font-weight:700;margin:0 0 14px}
+.pa-img{width:100%;aspect-ratio:639/600;border-radius:8px;background:#222 center/contain no-repeat;display:block;margin:0 auto;max-width:360px}
+.pa-img.p0{aspect-ratio:auto;height:min(46vh,340px);max-width:100%}
+.pa-img.flip{animation:paf .35s ease}
+@keyframes paf{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.pa-t{margin:16px 0 4px;font-size:16px}.pa-t2{margin:0;font-size:16px;font-weight:700;min-height:24px}
+.pa-b{display:flex;justify-content:center;gap:10px;margin-top:18px}
+.pa-b button{font:inherit;font-weight:700;font-size:17px;padding:11px 20px;border:0;border-radius:8px;color:#fff;cursor:pointer;transition:background .2s,opacity .2s,transform .12s}
+.pa-b button:active{transform:scale(.95)}
+#pa-un{background:#f43f5e}#pa-fo{background:#00c875}
+#pa-fo.cool{background:#14b8a0;opacity:.8}
+.pa-b button:disabled{background:#2a2a2e;color:#8d8a87;cursor:default;transform:none;opacity:1}
+
+/* infinite zoom */
+#zoom{transform:none!important}
+.iz{position:fixed;inset:0;z-index:30;background:#000;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;color:#fff}
+#iz-cv{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;background:none;display:block;touch-action:none}
+.iz .gb-back{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:14px;z-index:3;color:#fff;text-shadow:0 1px 6px #000}
+.iz-d{position:absolute;top:calc(18px + env(safe-area-inset-top,0px));right:16px;font-weight:700;font-variant-numeric:tabular-nums;text-shadow:0 1px 6px #000;pointer-events:none}
+.iz-hint{position:absolute;left:0;right:0;top:50%;text-align:center;pointer-events:none;text-shadow:0 1px 8px #000;transition:opacity .8s}
+.iz-hint.off{opacity:0}
+.iz-bar{position:absolute;left:18px;right:18px;bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+#iz-sp{width:100%;-webkit-appearance:none;appearance:none;height:34px;background:rgba(255,255,255,.16);border-radius:10px;outline:none;margin:0}
+#iz-sp::-webkit-slider-thumb{-webkit-appearance:none;width:3px;height:34px;background:#fff}
+#iz-sp::-moz-range-thumb{width:3px;height:34px;background:#fff;border:0;border-radius:0}
+.iz-l{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px;color:#ddd;text-shadow:0 1px 6px #000}
+.iz-l button{font:inherit;background:none;border:0;color:#fff;cursor:pointer}
+
+/* how fast are you moving */
+.sp-h{text-align:center;font-size:26px;margin:6px 0 12px}
+.sp-bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#2fbf71;color:#fff;text-align:center;font-weight:700;font-size:18px;padding:13px;border-radius:10px;margin-bottom:12px}
+.sp-s{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 6px;margin-bottom:12px}
+.sp-s img{width:100%;display:block;border-radius:8px}
+.sp-t{font-size:15px;line-height:1.4;margin:12px 2px 6px}
+.sp-v{text-align:center;font-size:26px;font-weight:700;margin:10px 0 14px;font-variant-numeric:tabular-nums}
+.sp-w{color:var(--mute);font-size:15px;margin:2px 4px 8px;padding-top:12px;border-top:1px solid var(--line)}
+
+/* ads */
+.ad{margin:14px 0;text-align:center;overflow:hidden}
+.ad small{display:block;font-size:10px;letter-spacing:.5px;color:var(--mute);margin-bottom:3px}
+.ad.pv{border:1px dashed var(--line);color:var(--mute);padding:22px;font-size:12px;border-radius:10px}
 </style>
 </head>
 <body>
@@ -259,7 +263,9 @@ html.pc-open,html.pc-open body{overflow:hidden;overscroll-behavior:none}
   <section id="hub" class="screen">
     <h1>Games</h1>
     <p class="sub">Pick a game. Your best scores go on the leaderboard.</p>
+    <div class="ad" data-kind="hub"></div>
     <div id="gcards"></div>
+    <div class="ad" data-kind="hub"></div>
   </section>
 
   <section id="home" class="screen">
@@ -375,23 +381,30 @@ html.pc-open,html.pc-open body{overflow:hidden;overscroll-behavior:none}
   </div></section>
 
   <section id="paper" class="screen">
-    <div class="fp-stage">
-      <div class="fp-big"><b id="fp-rem">0 folds</b><span id="fp-th"> · 0.1mm thick</span></div>
-      <div class="fp-sub" id="fp-sub">You have a piece of paper. Tap Fold to begin.</div>
-      <div class="track"><div class="bar" id="fp-bar"></div></div>
-      <div class="fp-view" id="fp-view">
-        <div class="fp-moon" id="fp-moon"></div>
-        <div class="fp-stack" id="fp-stack"></div>
-        <div class="fp-emoji" id="fp-emoji">📄</div>
-        <div class="fp-tag" id="fp-tag">0.1mm</div>
-        <div class="fp-intro" id="fp-intro"><b>Paper Fold</b>Each fold doubles the thickness. How far can 0.1mm go?</div>
-        <div class="e-tools"><button class="e-vb" id="fp-reset">Reset</button></div>
-        <div class="fp-win" id="fp-win"><b>🌙 You reached the Moon!</b><p id="fp-wintxt"></p><button class="btn" id="fp-again">Fold again</button></div>
-      </div>
-      <div class="fp-ctl"><button id="fp-unfold" disabled>Unfold</button><button id="fp-fold">Fold</button></div>
+    <div class="gbar"><button class="gb-back" id="pa-back">‹ Games</button></div>
+    <h1 class="pa-h">Paper</h1>
+    <div class="pa-card">
+      <h2 class="pa-n" id="pa-n">0 folds</h2>
+      <div class="pa-img p0" id="pa-img" role="img" aria-label="What your paper stack compares to"></div>
+      <p class="pa-t" id="pa-t"></p><p class="pa-t2" id="pa-t2"></p>
+      <div class="pa-b"><button id="pa-un">Unfold</button><button id="pa-fo">Fold</button></div>
     </div>
-    <div class="fp-sec"><h3>Discoveries</h3><div id="fp-facts"></div></div>
-    <p class="fp-note">Every fold <b>doubles</b> the thickness. In real life you can only fold paper about 7 times — but here you can reach the Moon in 42.</p>
+    <div class="ad" data-kind="game"></div>
+  </section>
+
+  <section id="zoom" class="screen"><div class="iz" id="iz">
+    <canvas id="iz-cv" aria-label="Infinite zoom painting"></canvas>
+    <button class="gb-back" id="iz-back">‹ Games</button>
+    <div class="iz-d" id="iz-d">Depth 0.0</div>
+    <div class="iz-hint" id="iz-hint">Drag up or down to zoom</div>
+    <div class="iz-bar"><input type="range" id="iz-sp" min="-100" max="100" value="25" aria-label="Zoom speed"><div class="iz-l"><span>Out</span><button id="iz-fs">Fullscreen ⛶</button><span>In</span></div></div>
+  </div></section>
+
+  <section id="speed" class="screen">
+    <div class="gbar"><button class="gb-back" id="sp-back">‹ Games</button></div>
+    <h1 class="sp-h">How Fast Are You Moving?</h1>
+    <div class="sp-bar" id="sp-bar">It has been 0 seconds</div>
+    <div id="sp-list"></div>
   </section>
 </main>
 <nav id="nav" class="hide"><div class="pill"><button data-k="g"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Games</span></button><button data-k="l"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V12M12 21V4M19 21v-6"/></svg><span>Leaderboard</span></button><button data-k="p"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Profile</span></button></div></nav>
@@ -425,7 +438,7 @@ function newCode(){
 function show(id){
   var old=curScreen,el=$(id);curScreen=id;updNav();
   if(old&&old!==id){var o=$(old);o.classList.remove('vis');setTimeout(function(){if(curScreen!==old)o.classList.remove('show')},350)}
-  setTimeout(function(){el.classList.add('show');void el.offsetWidth;el.classList.add('vis')},old?360:0);
+  setTimeout(function(){el.classList.add('show');adMount(el);void el.offsetWidth;el.classList.add('vis')},old?360:0);
 }
 
 /* formatting */
@@ -1148,6 +1161,47 @@ $('e-back').onclick=function(){goHub()};
 $('e-reset').onclick=resetElon;
 $('e-again').onclick=resetElon;
 
+/* =====================================================================
+   ADSTERRA SETUP  —  এখানে শুধু নিজের কোডের তথ্য বসান
+   Adsterra ড্যাশবোর্ড > Websites > আপনার সাইট > Add Ad Code থেকে কোড নিন।
+   banners.small : 320x50 ব্যানার   → key আর src (invoke.js এর পুরো লিংক) বসান
+   banners.rect  : 300x250 ব্যানার  → key আর src বসান
+   native        : Native Banner কোডের src আর container এর id (যেমন 'container-abc123')
+   social        : Social Bar কোডের script লিংক (পুরো src)
+   slots         : কোন পেজে কোনটা দেখাবে (small / rect / native)
+   preview       : true দিলে কোড ছাড়াই ফাঁকা বক্সে লেআউট দেখায়
+   ===================================================================== */
+var ADS={
+  preview:false,
+  banners:{small:{key:'755a77fc1621211ec932ea633fca00e4',src:'https://bicea.org/22/755a77fc1621211ec932ea633fca00e4',w:320,h:50},rect:{key:'',src:'',w:300,h:250}},
+  native:{src:'https://bicea.org/21/5309317d0833f7c4bcd218ad6b3450d9',id:'container-5309317d0833f7c4bcd218ad6b3450d9',h:260},
+  social:'https://bicea.org/14/eef729db3b4b777391dd7436826f0d0a',
+  slots:{hub:'small',game:'native',speed:'native'}
+};
+function adEl(kind){var d=mk('div','ad');d.dataset.kind=kind;return d}
+function adUrl(u){return u&&u.indexOf('//')===0?'https:'+u:u}
+function adFrame(w,h,html){
+  var f=document.createElement('iframe');f.width=w;f.height=h;f.setAttribute('scrolling','no');f.title='Advertisement';
+  f.style.cssText='border:0;max-width:100%;display:block;margin:0 auto;overflow:hidden';
+  f.srcdoc='<!doctype html><html><body style="margin:0;background:transparent">'+html+'</body></html>';return f;
+}
+function adSocial(){
+  if(typeof ADS==='undefined'||!ADS.social||ADS._s)return;ADS._s=1;
+  var s=document.createElement('script');s.async=true;s.src=adUrl(ADS.social);document.body.appendChild(s);
+}
+function adMount(root){
+  if(typeof ADS==='undefined')return;
+  var list=root.querySelectorAll('.ad:not([data-d])'),i,el,k,n,u,f;
+  if(list.length)adSocial();
+  for(i=0;i<list.length;i++){
+    el=list[i];k=el.dataset.kind;el.setAttribute('data-d','1');n=ADS.slots[k]||'rect';f=null;
+    if(n==='native'){u=ADS.native;if(u.src&&u.id)f=adFrame('100%',u.h,'<script async="async" data-cfasync="false" src="'+adUrl(u.src)+'"><\/script><div id="'+u.id+'"></div>')}
+    else{u=ADS.banners[n];if(u&&u.key&&u.src)f=adFrame(u.w,u.h,'<script>atOptions={\'key\':\''+u.key+'\',\'format\':\'iframe\',\'height\':'+u.h+',\'width\':'+u.w+',\'params\':{}};<\/script><script src="'+adUrl(u.src)+'"><\/script>')}
+    if(f){el.appendChild(mk('small','','Advertisement'));el.appendChild(f)}
+    else if(ADS.preview){el.classList.add('pv');el.textContent='Ad space ('+k+')'}
+  }
+}
+
 /* ===== Perfect Circle ===== */
 var PX={'0':'01110 10001 10011 10101 11001 10001 01110','1':'00100 01100 00100 00100 00100 00100 01110','2':'01110 10001 00001 00010 00100 01000 11111','3':'11110 00001 00001 01110 00001 00001 11110','4':'00010 00110 01010 10010 11111 00010 00010','5':'11111 10000 11110 00001 00001 10001 01110','6':'00110 01000 10000 11110 10001 10001 01110','7':'11111 00001 00010 00100 01000 01000 01000','8':'01110 10001 10001 01110 10001 10001 01110','9':'01110 10001 10001 01111 00001 00010 01100','X':'10001 10001 01010 00100 01010 10001 10001','%':'11001 11010 00010 00100 01000 01011 10011'};
 var pc={st:'intro',P:[],hu:null,txt:null,arcs:null,W:0,H:0,u:6,sc:0,sw:0,best:0,glow:0,gl:0,gT:0,fade:1,fo:0,t0:0,until:0,raf:0,down:false,cv:$('pc-cv'),el:$('pc')};
@@ -1259,118 +1313,4 @@ function openCircle(){
 window.addEventListener('resize',function(){if(curScreen==='circle'){pcSize();pcDraw()}});
 
 /* ===== Paper Fold ===== */
-var FP={folds:0,best:0,seen:{},M:[
- {n:0,em:'📄',cap:'A single sheet',t:'You have a piece of paper. It is 0.1mm thick.',bg:'linear-gradient(180deg,#eef1f4,#dce1e7)'},
- {n:2,em:'🏖️',cap:'Width of a grain of sand',t:'Your paper is now 0.4mm tall. The width of a grain of sand.',bg:'linear-gradient(180deg,#bfe4f5 0 36%,#e7c68d 36%)'},
- {n:5,em:'💳',cap:'Thickness of a credit card',t:'Your paper is now 3.2mm tall. The thickness of a credit card.',bg:'linear-gradient(180deg,#f4f1ea,#d8d0c3)'},
- {n:7,em:'☕',cap:'Length of a coffee bean',t:'Your paper is now 12.8mm tall. The length of a coffee bean.',bg:'linear-gradient(180deg,#6b4423,#3b2414)',dark:1},
- {n:12,em:'🎳',cap:'Height of a bowling pin',t:'Your paper is now 41cm tall. The height of a bowling pin.',bg:'linear-gradient(180deg,#433026,#1a120d)',dark:1},
- {n:19,em:'✈️',cap:'Wingspan of a Boeing 747',t:'Your paper is now 52.4m tall. The wingspan of a Boeing 747.',bg:'linear-gradient(180deg,#3f96d8 0 58%,#94c6e8 58%)'},
- {n:25,em:'🌳',cap:'Length of Central Park',t:'Your paper is now 3.4km tall. The length of Central Park.',bg:'linear-gradient(180deg,#8fc1e8 0 32%,#4f8b3f 32%)'},
- {n:31,em:'🚢',cap:'Longer than the Suez Canal',t:'Your paper is now 214.7km tall. Longer than the Suez Canal.',bg:'linear-gradient(180deg,#d3e8f5 0 40%,#2f7fa0 40%)'},
- {n:37,em:'🗺️',cap:'New York to Sydney',t:'Your paper is now 13,744km tall. The distance from New York to Sydney.',bg:'linear-gradient(180deg,#d5e6f6,#a9c8e8)'},
- {n:41,em:'🔴',cap:'Diameter of Proxima Centauri',t:'Your paper is now 219,902km tall. The diameter of Proxima Centauri, a red star.',bg:'linear-gradient(180deg,#1c1022,#08050c)',dark:1},
- {n:42,em:'🌙',cap:'You reached the Moon!',t:'Your paper is now 439,805km tall. Congratulations, after only 42 folds your piece of paper has reached the moon!',bg:'radial-gradient(120% 90% at 50% 22%,#2b2b46,#080810 72%)',dark:1}
-]};
-try{FP.best=parseInt(localStorage.getItem('fp-best')||'0')||0}catch(e){}
-function fpThick(n){
-  var mm=.1*Math.pow(2,n);
-  if(mm<100)return mm.toFixed(1)+'mm';
-  if(mm<1000)return Math.round(mm/10)+'cm';
-  var m=mm/1000;
-  if(m<1000)return (Math.round(m*10)/10).toLocaleString('en-US')+'m';
-  var km=m/1000;
-  return (km<1000?(Math.round(km*10)/10).toLocaleString('en-US'):Math.round(km).toLocaleString('en-US'))+'km';
-}
-function fpScene(){var m=FP.M[0];for(var i=0;i<FP.M.length;i++)if(FP.folds>=FP.M[i].n)m=FP.M[i];return m}
-function fpFacts(){
-  var box=$('fp-facts');box.textContent='';
-  FP.M.forEach(function(m){
-    if(FP.folds<m.n)return;
-    var d=mk('div','fp-fact'),e=mk('span','e',m.em),t=mk('span','t');
-    t.appendChild(mk('b','',m.n+' folds · '+fpThick(m.n)));t.appendChild(document.createTextNode(m.cap));
-    d.appendChild(e);d.appendChild(t);box.appendChild(d);
-  });
-}
-function fpRender(pop){
-  var n=FP.folds,m=fpScene(),th=fpThick(n),v=$('fp-view');
-  $('fp-rem').textContent=n+' '+(n===1?'fold':'folds');
-  $('fp-th').textContent=' · '+th+' thick';
-  $('fp-sub').textContent=m.t;
-  $('fp-bar').style.width=(n/42*100)+'%';
-  $('fp-tag').textContent=th;
-  v.style.background=m.bg;v.classList.toggle('dark',!!m.dark);v.classList.toggle('moon',n>=42);
-  $('fp-emoji').textContent=m.em;
-  if(pop){var em=$('fp-emoji');em.classList.remove('pop');void em.offsetWidth;em.classList.add('pop')}
-  $('fp-stack').style.height=(8+n*3.5)+'px';
-  $('fp-intro').style.display=n>0?'none':'';
-  $('fp-unfold').disabled=n<=0;$('fp-fold').disabled=n>=42;
-  $('fp-win').classList.toggle('show',n>=42);
-  $('fp-wintxt').textContent='A 0.1mm sheet, folded 42 times, is about '+fpThick(42)+' tall — farther than the Moon (about 384,400 km away).';
-  fpFacts();
-  if(n>FP.best){FP.best=n;try{localStorage.setItem('fp-best',String(n))}catch(e){}}
-  if(n>=42)FP.seen[42]=1;
-}
-function fpFold(d){
-  var n=FP.folds+d;if(n<0||n>42)return;
-  FP.folds=n;fpRender(true);
-}
-function openPaper(){FP.folds=0;fpRender();show('paper')}
-var fpBar=mk('div','gbar'),fpBack=mk('button','gb-back','‹ Games');
-fpBack.onclick=goHub;fpBar.appendChild(fpBack);$('paper').insertBefore(fpBar,$('paper').firstChild);
-$('fp-fold').onclick=function(){fpFold(1)};
-$('fp-unfold').onclick=function(){fpFold(-1)};
-$('fp-reset').onclick=function(){FP.folds=0;fpRender()};
-$('fp-again').onclick=function(){FP.folds=0;fpRender()};
-document.addEventListener('keydown',function(e){
-  if(curScreen!=='paper'||(e.target&&e.target.tagName==='BUTTON'))return;
-  if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();fpFold(1)}
-  else if(e.key==='ArrowLeft'){e.preventDefault();fpFold(-1)}
-});
-
-/* ===== games hub ===== */
-var GAMES=[
-  {id:'cap',lb:true,name:'Captcha Loop',ic:'🤖',c:'#f2610c',desc:'Type captchas as fast as you can. Play free or take a timed challenge.',
-   best:function(){return myBest?'Best: '+myBest+' solved':'Not played yet'},play:function(){startFree()}},
-  {id:'elon',name:'Spend Elon’s Money',ic:'💸',c:'#2fbf71',desc:'Spend $1 trillion on cars, jets, stadiums and more, and watch it all pile up in 3D.',
-   best:function(){return 'Just for fun'},play:function(){openElon()}},
-  {id:'circle',name:'Perfect Circle',ic:'⭕',c:'#a855f7',desc:'Draw a circle around the dot. How perfect can you get?',
-   best:function(){return pc.best?'Best: '+pc.best.toFixed(1)+'%':'Not played yet'},play:function(){openCircle()}},
-   {id:'paper',name:'Paper Fold',ic:'📄',c:'#38bdf8',desc:'Fold a sheet again and again. Watch it grow from 0.1mm all the way to the Moon.',
-    best:function(){return FP.best?'Best: '+FP.best+' folds':'Not played yet'},play:function(){openPaper()}}
-];
-function renderHub(){
-  var box=$('gcards');box.textContent='';
-  GAMES.forEach(function(g){
-    var c=mk('div','gc');c.style.setProperty('--g',g.c);
-    var m=mk('button','gc-main');m.appendChild(mk('span','gc-ic',g.ic));
-    var tx=mk('span','gc-tx');tx.appendChild(mk('b','',g.name));tx.appendChild(mk('small','',g.desc));m.appendChild(tx);
-    m.onclick=g.play;
-    var f=mk('div','gc-foot');f.appendChild(mk('span','gc-best',g.best()));
-    if(g.lb){var l=mk('button','pf-link','Leaderboard');l.onclick=openLb;f.appendChild(l)}
-    c.appendChild(m);c.appendChild(f);box.appendChild(c);
-  });
-}
-function goHub(){
-  flushScore();playing=false;clearInterval(timer);stopHolds();
-  if(lbUnsub){lbUnsub();lbUnsub=null}
-  pcLeave();renderHub();show('hub');
-}
-
-/* captcha top bar (Free play / Challenges) */
-function gbar(active){
-  var d=mk('div','gbar'),back=mk('button','gb-back','‹ Games'),sg=mk('div','gseg');
-  var f=mk('button',active==='free'?'on':'','Free play'),c=mk('button',active==='chal'?'on':'','Challenges');
-  back.onclick=goHub;
-  f.onclick=function(){if(active!=='free')startFree()};
-  c.onclick=function(){if(active!=='chal')goHome()};
-  sg.appendChild(f);sg.appendChild(c);d.appendChild(back);d.appendChild(sg);return d;
-}
-$('home').insertBefore(gbar('chal'),$('home').firstChild);
-$('play').insertBefore(gbar('free'),$('play').firstChild);
-
-buildElon();resetElon();
-paint();renderHub();show('hub');
-</script>
-</body>
-  </html>
+var PA={"M":[[0,"",""],[1,"The thickness of a strand of human hair.","a strand of human hair"],[2,"The width of a grain of sand.","a grain of sand"],[3,"The width of a pencil's tip.","a pencil's tip"],[5,"The height of a ladybug.","a ladybug"],[7,"The length of a coffee bean.","a coffee bean"],[9,"The height of a chicken egg.","a chicken egg"],[11,"The height of a basketball.","a basketball"],[12,"The height of a bowling pin.","a bowling pin"],[15,"The length of a Volkswagen Beetle.","a Volkswagen Beetle"],[17,"About the height of an oak tree.","an oak tree"],[19,"The wingspan of a Boeing 747.","a Boeing 747"],[21,"About the height of the Gateway Arch.","the Gateway Arch"],[23,"It's now as tall as the Burj Khalifa.","the Burj Khalifa"],[25,"The length of Central Park.","Central Park"],[27,"Taller than Mount Everest.","Mount Everest"],[29,"About the length of Rhode Island.","Rhode Island"],[31,"Longer than the Suez Canal.","the Suez Canal"],[33,"500 laps around Indianapolis Motor Speedway.","Indianapolis Motor Speedway"],[35,"Longer than the diameter of Pluto.","Pluto"],[37,"The distance from New York to Sydney.","New York to Sydney"],[39,"Longer than the diameter of Neptune.","Neptune"],[41,"The diameter of Proxima Centauri, a red star.","Proxima Centauri"],[42,"Congratulations, after only 42 folds your piece of paper has reached the moon!","the Moon"]],"I":{"0":"data:image/jpeg;base64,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","1":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCAEsAUADASIAAhEBAxEB/8QAHAAAAQUBAQEAAAAAAAAAAAAABQABAwQGAgcI/8QAQhAAAgEDAwIEAwQIBAUDBQAAAQIDAAQRBRIhBjETIkFRFGFxBzKT0hUXI0JSVIGRM6GxwRYkNHLRYnPhJUNTY4P/xAAZAQADAQEBAAAAAAAAAAAAAAAAAQIDBAX/xAAnEQACAgICAgICAwADAAAAAAAAAQIRAyESMSJBBFETMiNCYRRxkf/aAAwDAQACEQMRAD8A9YVPNgDNTCFc5I5pDCDA5PtXQUsQWOPlUltjNIEU7RnHtUVvdxXit4MobacEr6GrBUbSvp2NRWdpbWMHgwIqICTx70bJsliQquGO4+5qSmBBGQc09UhCpUqVACpUqVACpqemoA5kbYhagV6yeLHMxAO/GTRO+kIUIDgE8mhd2iSxBT23Dmsps3xr2Tz7SgJb1FUrqeNY3/aYy2OBXVxcBY8E96B3NyfFWNfmxrPkbcQk5R49/jLlcE5FRC2M1xw6sh7iqLSloXhDckD/AFq5JeR2EG7u57Cq5C4hY4ijAZsAdq6gkMjljwMcUJt7uaWESyEDjPNXRcKLfevlZhwam9hRdmkIhJHpSjkE8AI7jvVYOzRmM8kLkkVzYPhmU8Enke9UmTRKjmC4IHbORRyJw6Bh6igF4dqCRe6Hn5ir+n3QeMc5qk6IlG0ExSxTKcjNdVqYFW9sbfUIDBcRh0NZO/6elsrlBA5a3Y9yeUrYTu8cMjxpvcAlV9zWU8bWNbkJGnyWpTjMpwP/AJqZK0b4JNO7Oo9NtrYeLPMZCOw9KvWmvIAYyBheBWTvrq7tL57KZS0insvP9qJWGlSlfiLhioPZPWufk7pI73jjKNydmmGtRb1UY5+dEFkVgDnvWZiurWFiPBUMvqar3WriRtqy7T6YNaKddnLLAn0H7+eLTpRdM6qH4YZ7/Og63r6vrVvNaI00MRwxz5V/+aq9V29sOmBdybmuH27XLHOTVjoNNugtj7zMTmspy5TUGcvToG/aL1LawWLaVES07kFyOyivKJLp85HFegatpLm/nivY/OzE7j60Gi6Kn1O4aKyIBXvu7VyQ
