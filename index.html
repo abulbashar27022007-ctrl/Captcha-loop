@@ -1821,7 +1821,7 @@ subLb=function(){
   }).catch(bad)};
 
 /* ===== theme, analytics, XP, weekly, share card, challenge, reward ===== */
-var GA_ID='';/* paste your GA4 measurement id here, e.g. 'G-XXXXXXXXXX' */
+var GA_ID='G-1RDM1JN7DV';/* paste your GA4 measurement id here, e.g. 'G-XXXXXXXXXX' */
 function track(n,p){try{if(window.gtag)gtag('event',n,p||{})}catch(e){}}
 if(GA_ID){var _ga=document.createElement('script');_ga.async=1;_ga.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(_ga);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GA_ID)}
 function setTheme(t){document.documentElement.setAttribute('data-theme',t);$('themetog').textContent=t==='light'?'Dark':'Light';mgLS('mg-theme',t)}
